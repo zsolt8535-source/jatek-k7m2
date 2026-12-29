@@ -1,0 +1,43 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Karácsonyi Családi Kupa</title><meta property="og:type" content="website"><meta property="og:title" content="🎄 Karácsonyi Családi Kupa"><meta property="og:description" content="Családi játékok telefonra és tévére. Koppints, és játsszunk együtt!"><meta property="og:image" content="https://zsolt8535-source.github.io/jatek-k7m2/elonezet.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;box-sizing:border-box;background:#0d1b45;color:#fff7e6;font:700 19px/1.4 system-ui,sans-serif;text-align:center}p{margin:0;max-width:340px}button{min-height:60px;padding:8px 28px;border:0;border-radius:999px;background:#d7354a;color:#fff;font:800 20px system-ui,sans-serif}</style></head>
+<body><p id="uz">Betöltöm…</p><script>
+
+(function(){
+  var u=navigator.userAgent,android=/Android/i.test(u);
+  if((!android&&!/iPhone|iPad|iPod/i.test(u))||!/FBAN|FBAV|FB_IAB|Orca|Messenger|Instagram/i.test(u))return;
+
+
+  var cel=!android?'x-safari-'+location.href:'intent://'+location.host+location.pathname+location.search+location.hash+'#Intent;scheme='+location.protocol.slice(0,-1)+';action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(location.href)+';end';
+  function uj(n,t,s){var e=document.createElement(n);if(t)e.textContent=t;e.style.cssText=s;return e}
+  var d=uj('div','','position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:#0d1b45;color:#fff7e6;text-align:center;overflow:auto;font:700 18px/1.35 system-ui,sans-serif');
+  d.id='bongeszobe';
+  var a=uj('a','Megnyitás böngészőben','display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;max-width:340px;min-height:64px;padding:8px 16px;background:#d7354a;color:#fff;border-radius:999px;font-size:21px;font-weight:800;text-decoration:none');
+  a.href=cel;
+
+  d.appendChild(uj('p','Nyisd meg a játékot','margin:0;font-size:24px;font-weight:900'));
+  d.appendChild(a);
+  var idozito;a.addEventListener('click',function(){if(idozito)return;idozito=setTimeout(function(){
+    d.appendChild(uj('p','Nem nyílt meg? Koppints fent a ⋯ jelre, és nyisd meg böngészőben.','margin:0;font-size:15px;font-weight:600;max-width:340px'));
+    var x=uj('button','Folytatom itt','min-height:44px;padding:4px 20px;background:none;border:0;color:#fff7e6;font:600 16px system-ui,sans-serif;text-decoration:underline');
+    x.type='button';x.onclick=function(){d.remove()};d.appendChild(x)},2000)});
+  document.body.appendChild(d);
+  try{if(sessionStorage.getItem('bongeszobe'))return;sessionStorage.setItem('bongeszobe','1')}catch(e){return}
+  location.href=cel;
+})();
+</script><script>
+(async()=>{const uz=(t,gomb)=>{document.getElementById('uz').textContent=t;if(gomb){const b=document.createElement('button');b.textContent='Újra';b.onclick=()=>{sessionStorage.removeItem('zartp');location.reload()};document.body.append(b)}};
+  const B='/jatek-k7m2/',NEV='zartk'+B,h=location.hash.slice(1),i=h.indexOf('.');
+  let k=i>=0?h.slice(i+1):null;try{k=k||localStorage.getItem(NEV)}catch{}
+  if(!/^[\w-]{22}$/.test(k||''))return uz('Ezt a játékot a kapott linkkel lehet megnyitni. Koppints újra a linkre az üzenetben!');
+  if(!navigator.serviceWorker&&!document.getElementById('bongeszobe'))return uz('Itt nem tud elindulni a játék. Nyisd meg a linket a telefonod rendes böngészőjében, ne privát ablakban!');
+  while(document.getElementById('bongeszobe'))await new Promise(j=>setTimeout(j,300));// alkalmazáson belül előbb a rendes böngészőbe megy
+  const p=+(sessionStorage.getItem('zartp')||0);if(p>3)return uz('Nem sikerült betölteni a játékot. Nézd meg, van-e internet!',true);
+  if(!navigator.serviceWorker)return uz('Itt nem tud elindulni a játék. Nyisd meg a linket a telefonod rendes böngészőjében!');
+  try{await navigator.serviceWorker.register(B+'sw.js',{scope:B});const reg=await navigator.serviceWorker.ready;
+    const v=await new Promise((j,n)=>{const c=new MessageChannel();c.port1.onmessage=e=>j(e.data);setTimeout(()=>n(Error('idő')),15000);reg.active.postMessage({k},[c.port2])});
+    if(v.rossz){try{localStorage.removeItem(NEV)}catch{}return uz('Ez a link már nem jó. Kérj egy újat attól, akitől kaptad!')}
+    if(!v.jo)throw Error('háló');
+    try{localStorage.setItem(NEV,k)}catch{}sessionStorage.setItem('zartp',p+1);location.reload()}
+  catch{uz('Nem sikerült betölteni a játékot. Nézd meg, van-e internet!',true)}
+})();
+</script></body></html>
